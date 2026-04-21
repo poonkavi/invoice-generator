@@ -1,0 +1,36 @@
+# Invoice Generator
+
+print("----- INVOICE GENERATOR -----")
+
+customer_name = input("Enter customer name: ")
+date = input("Enter date: ")
+
+items = []
+total = 0
+
+n = int(input("Enter number of items: "))
+
+for i in range(n):
+    print(f"\nItem {i+1}")
+    name = input("Item name: ")
+    quantity = int(input("Quantity: "))
+    price = float(input("Price per item: "))
+    
+    amount = quantity * price
+    total += amount
+    
+    items.append((name, quantity, price, amount))
+
+# Print Invoice
+print("\n========== INVOICE ==========")
+print("Customer:", customer_name)
+print("Date:", date)
+print("-----------------------------")
+print("Item\tQty\tPrice\tAmount")
+
+for item in items:
+    print(f"{item[0]}\t{item[1]}\t{item[2]}\t{item[3]}")
+
+print("-----------------------------")
+print("Total Amount:", total)
+print("=============================")
